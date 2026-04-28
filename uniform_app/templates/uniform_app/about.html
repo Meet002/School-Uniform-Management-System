@@ -1,0 +1,263 @@
+{% extends "uniform_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ====== PAGE HERO ====== -->
+<section class="page-hero">
+  <div class="container position-relative" style="z-index:2;">
+    <h1>About UniformCraft</h1>
+    <p>18+ years of manufacturing excellence — trusted by 500+ schools across India</p>
+    <div class="breadcrumb-custom">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="separator">›</span>
+      <span class="current">About Us</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== COMPANY STORY ====== -->
+<section class="py-5 mt-3">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-tag">Our Story</span>
+        <h2 class="section-title mt-2">From a Small Tailoring Shop to India's Trusted Uniform Manufacturer</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mb-3">Founded in 2005 by Mr. Ramesh Patel in Surat, Gujarat, UniformCraft started as a small tailoring unit catering to local schools. With an unwavering commitment to quality and on-time delivery, we grew rapidly.</p>
+        <p class="text-muted mb-3">Today, we operate from a 50,000 sq.ft state-of-the-art manufacturing facility with 200+ skilled tailors, modern cutting machines, computerized embroidery systems, and a dedicated quality control team.</p>
+        <p class="text-muted mb-4">We have served 500+ educational institutions — from small primary schools to large universities — across 18 states in India. Our direct factory model means schools get the best quality at the lowest possible price, every time.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="{% url 'quote_request' %}" class="btn-primary-custom"><i class="bi bi-file-earmark-text"></i> Get a Quote</a>
+          <a href="{% url 'catalog' %}" class="btn-outline-custom" style="color:var(--primary);border-color:var(--primary);">View Our Products</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div style="background:linear-gradient(135deg,#0d3b8e,#1a52b8);border-radius:16px;padding:32px 24px;color:white;text-align:center;">
+              <div style="font-size:44px;font-family:var(--font-display);font-weight:800;color:var(--accent);">2005</div>
+              <div style="font-size:15px;color:rgba(255,255,255,0.8);">Year Founded</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:32px 24px;text-align:center;">
+              <div style="font-size:44px;font-family:var(--font-display);font-weight:800;color:var(--accent);">500+</div>
+              <div style="font-size:15px;color:var(--text-muted);">Schools Served</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:32px 24px;text-align:center;">
+              <div style="font-size:44px;font-family:var(--font-display);font-weight:800;color:#16a34a;">15K</div>
+              <div style="font-size:15px;color:var(--text-muted);">Units/Month</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#eff6ff;border:2px solid #bfdbfe;border-radius:16px;padding:32px 24px;text-align:center;">
+              <div style="font-size:44px;font-family:var(--font-display);font-weight:800;color:var(--primary);">200+</div>
+              <div style="font-size:15px;color:var(--text-muted);">Skilled Tailors</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MISSION & VISION ====== -->
+<section class="py-5" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Our Purpose</span>
+      <h2 class="section-title">Mission & Vision</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card text-center h-100">
+          <div class="feature-icon mx-auto"><i class="bi bi-bullseye"></i></div>
+          <h4 class="feature-title">Our Mission</h4>
+          <p class="text-muted">To provide every school and college in India with premium quality uniforms at direct factory prices — eliminating the middleman, ensuring transparency, and building long-term institutional partnerships.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card text-center h-100">
+          <div class="feature-icon mx-auto"><i class="bi bi-eye"></i></div>
+          <h4 class="feature-title">Our Vision</h4>
+          <p class="text-muted">To become India's #1 school uniform manufacturing brand — synonymous with trust, quality, and value — serving 5,000+ institutions by 2030 with sustainable, eco-friendly manufacturing practices.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card text-center h-100">
+          <div class="feature-icon mx-auto"><i class="bi bi-heart"></i></div>
+          <h4 class="feature-title">Our Values</h4>
+          <p class="text-muted">Integrity in every stitch. Quality without compromise. Respect for every institution we serve. Continuous improvement in materials, processes, and customer experience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== MANUFACTURING STRENGTH ====== -->
+<section class="py-5">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Manufacturing Strength</span>
+      <h2 class="section-title">World-Class Factory Infrastructure</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div style="font-size:48px;margin-bottom:14px;">🏭</div>
+          <h5 class="feature-title">50,000 sq.ft Facility</h5>
+          <p class="text-muted small">Dedicated zones for cutting, stitching, embroidery, QC and packing</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div style="font-size:48px;margin-bottom:14px;">⚙️</div>
+          <h5 class="feature-title">400+ Industrial Machines</h5>
+          <p class="text-muted small">Including cutting tables, sewing machines, and computerized embroidery units</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div style="font-size:48px;margin-bottom:14px;">👩‍🏭</div>
+          <h5 class="feature-title">200+ Skilled Workers</h5>
+          <p class="text-muted small">Experienced tailors, QC inspectors, pattern masters and packaging staff</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6">
+        <div class="feature-card text-center">
+          <div style="font-size:48px;margin-bottom:14px;">🎨</div>
+          <h5 class="feature-title">In-House Design Studio</h5>
+          <p class="text-muted small">Custom logo design, pattern making, and school branding done in-house</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS SECTION ====== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      {% for stat in stats %}
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <i class="bi {{ stat.icon }}" style="font-size:32px;color:rgba(255,255,255,0.4);display:block;margin-bottom:10px;"></i>
+          <span class="stat-number">{{ stat.number }}</span>
+          <span class="stat-label">{{ stat.label }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHY SCHOOLS TRUST US ====== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="section-tag">Trust Factors</span>
+        <h2 class="section-title mt-2">Why 500+ Schools Trust UniformCraft</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted">Building long-term institutional relationships requires more than just good products. Here's what makes schools come back to us year after year:</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          {% comment %} {% for point in "Consistent year-on-year quality you can count on|Transparent pricing with no hidden costs|Personal account manager for every school|Pre-production sample approval process|Replacement guarantee for defective pieces|On-time delivery track record of 96%|Flexible payment terms for institutions|Confidential school contract pricing"|split:"|" %}
+          {% endfor %} {% endcomment %}
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Consistent year-on-year quality you can count on</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Transparent pricing with no hidden costs</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Personal account manager for every school</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Pre-production sample approval process</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Replacement guarantee on defective pieces</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>On-time delivery track record of 96%</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Flexible payment terms for institutions</span>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="d-flex gap-3 p-3" style="background:var(--bg-light);border-radius:10px;">
+              <i class="bi bi-check-circle-fill text-success mt-1" style="font-size:18px;flex-shrink:0;"></i>
+              <span>Confidential, competitive school contract pricing</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== CERTIFICATIONS ====== -->
+<section class="py-4" style="background:var(--bg-light);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="row justify-content-center align-items-center g-4 text-center">
+      <div class="col-auto">
+        <div style="background:white;border-radius:12px;padding:18px 28px;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+          <div style="font-size:32px;">🏅</div>
+          <div class="fw-700 mt-1">ISO 9001:2015</div>
+          <small class="text-muted">Quality Certified</small>
+        </div>
+      </div>
+      <div class="col-auto">
+        <div style="background:white;border-radius:12px;padding:18px 28px;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+          <div style="font-size:32px;">🇮🇳</div>
+          <div class="fw-700 mt-1">Made in India</div>
+          <small class="text-muted">100% Domestic</small>
+        </div>
+      </div>
+      <div class="col-auto">
+        <div style="background:white;border-radius:12px;padding:18px 28px;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+          <div style="font-size:32px;">📋</div>
+          <div class="fw-700 mt-1">GST Registered</div>
+          <small class="text-muted">24AAAAA0000A1Z5</small>
+        </div>
+      </div>
+      <div class="col-auto">
+        <div style="background:white;border-radius:12px;padding:18px 28px;border:1px solid var(--border);box-shadow:var(--shadow-sm);">
+          <div style="font-size:32px;">⭐</div>
+          <div class="fw-700 mt-1">4.9/5 Rating</div>
+          <small class="text-muted">500+ Reviews</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,208 @@
+{% extends "uniform_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container position-relative" style="z-index:2;">
+    <h1>Request a Bulk Uniform Quote</h1>
+    <p>Free consultation. No commitment. Get a detailed price quote within 2 hours.</p>
+    <div class="breadcrumb-custom">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="separator">›</span>
+      <span class="current">Get Quote</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TRUST BAR ====== -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="row g-3 justify-content-center">
+      <div class="col-auto trust-item"><i class="bi bi-clock"></i> Response in 2 Hours</div>
+      <div class="col-auto trust-item"><i class="bi bi-shield-check"></i> 100% Confidential</div>
+      <div class="col-auto trust-item"><i class="bi bi-award"></i> 500+ Schools Served</div>
+      <div class="col-auto trust-item"><i class="bi bi-currency-rupee"></i> Save 30–40%</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== QUOTE FORM ====== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+
+      <!-- Left: Form -->
+      <div class="col-lg-8">
+        <div class="form-card">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <div style="width:56px;height:56px;background:rgba(13,59,142,0.08);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;">📋</div>
+            <div>
+              <h3 class="mb-0" style="font-family:var(--font-display);">Bulk Uniform Quote Request</h3>
+              <small class="text-muted">Fill all required fields. Our sales team will call you within 2 hours.</small>
+            </div>
+          </div>
+
+          <form method="POST" novalidate>
+            {% csrf_token %}
+
+            <!-- Section: School Details -->
+            <div class="mb-4 pb-4" style="border-bottom:2px dashed var(--border);">
+              <h6 style="font-family:var(--font-body);font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;font-size:12px;margin-bottom:20px;">
+                <i class="bi bi-building me-2"></i> School / College Information
+              </h6>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">{{ form.school_name.label }}</label>
+                  {{ form.school_name }}
+                  {% if form.school_name.errors %}<div class="text-danger small mt-1">{{ form.school_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">{{ form.principal_name.label }}</label>
+                  {{ form.principal_name }}
+                  {% if form.principal_name.errors %}<div class="text-danger small mt-1">{{ form.principal_name.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">{{ form.contact_number.label }}</label>
+                  {{ form.contact_number }}
+                  {% if form.contact_number.errors %}<div class="text-danger small mt-1">{{ form.contact_number.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">{{ form.email.label }}</label>
+                  {{ form.email }}
+                  {% if form.email.errors %}<div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-12">
+                  <label class="form-label">{{ form.school_address.label }}</label>
+                  {{ form.school_address }}
+                  {% if form.school_address.errors %}<div class="text-danger small mt-1">{{ form.school_address.errors.0 }}</div>{% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Section: Order Details -->
+            <div class="mb-4 pb-4" style="border-bottom:2px dashed var(--border);">
+              <h6 style="font-family:var(--font-body);font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;font-size:12px;margin-bottom:20px;">
+                <i class="bi bi-box-seam me-2"></i> Order Requirements
+              </h6>
+              <div class="row g-3">
+                <div class="col-md-4">
+                  <label class="form-label">{{ form.number_of_students.label }}</label>
+                  {{ form.number_of_students }}
+                  {% if form.number_of_students.errors %}<div class="text-danger small mt-1">{{ form.number_of_students.errors.0 }}</div>{% endif %}
+                  <small class="text-muted">Min. 50 students for bulk pricing</small>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">{{ form.uniform_type.label }}</label>
+                  {{ form.uniform_type }}
+                  {% if form.uniform_type.errors %}<div class="text-danger small mt-1">{{ form.uniform_type.errors.0 }}</div>{% endif %}
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label">{{ form.preferred_fabric.label }}</label>
+                  {{ form.preferred_fabric }}
+                  {% if form.preferred_fabric.errors %}<div class="text-danger small mt-1">{{ form.preferred_fabric.errors.0 }}</div>{% endif %}
+                </div>
+              </div>
+            </div>
+
+            <!-- Section: Special Requirements -->
+            <div class="mb-4">
+              <h6 style="font-family:var(--font-body);font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:1px;font-size:12px;margin-bottom:20px;">
+                <i class="bi bi-chat-text me-2"></i> Additional Requirements
+              </h6>
+              <label class="form-label">{{ form.special_requirements.label }}</label>
+              {{ form.special_requirements }}
+              {% if form.special_requirements.errors %}<div class="text-danger small mt-1">{{ form.special_requirements.errors.0 }}</div>{% endif %}
+              <small class="text-muted">E.g., custom logo embroidery, specific colors, delivery timeline, class-wise packing, etc.</small>
+            </div>
+
+            <!-- Submit -->
+            <div class="d-flex gap-3 align-items-center flex-wrap">
+              <button type="submit" class="btn-primary-custom px-5" style="font-size:16px;padding:16px 40px;">
+                <i class="bi bi-send-check"></i> Submit Quote Request
+              </button>
+              <small class="text-muted">
+                <i class="bi bi-lock-fill me-1 text-success"></i> Your data is safe. No spam. No sharing.
+              </small>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Right: Benefits Sidebar -->
+      <div class="col-lg-4">
+        <!-- What Happens Next -->
+        <div style="background:white;border-radius:var(--radius-lg);padding:28px;border:1px solid var(--border);box-shadow:var(--shadow-sm);margin-bottom:20px;">
+          <h5 style="font-family:var(--font-display);margin-bottom:20px;">📞 What Happens Next?</h5>
+          <div class="d-flex flex-column gap-4">
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#333;flex-shrink:0;">1</div>
+              <div>
+                <div class="fw-600" style="font-size:15px;">Instant Acknowledgement</div>
+                <small class="text-muted">You'll see a confirmation message immediately after submission</small>
+              </div>
+            </div>
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#333;flex-shrink:0;">2</div>
+              <div>
+                <div class="fw-600" style="font-size:15px;">Sales Call Within 2 Hours</div>
+                <small class="text-muted">Our uniform expert will call to understand your needs better</small>
+              </div>
+            </div>
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#333;flex-shrink:0;">3</div>
+              <div>
+                <div class="fw-600" style="font-size:15px;">Detailed Written Quote</div>
+                <small class="text-muted">Full price breakdown via email/WhatsApp within same day</small>
+              </div>
+            </div>
+            <div class="d-flex gap-3">
+              <div style="width:32px;height:32px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:white;flex-shrink:0;">4</div>
+              <div>
+                <div class="fw-600" style="font-size:15px;">Sample & Proceed</div>
+                <small class="text-muted">Approve a physical sample before bulk production begins</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Savings Calc -->
+        <div style="background:var(--primary);border-radius:var(--radius-lg);padding:28px;color:white;margin-bottom:20px;">
+          <h5 style="font-family:var(--font-display);color:white;margin-bottom:16px;">💰 Potential Savings</h5>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex justify-content-between p-2 rounded-2" style="background:rgba(255,255,255,0.08);">
+              <small style="color:rgba(255,255,255,0.7);">100 students</small>
+              <span class="fw-700 text-warning">Save ~₹40,000</span>
+            </div>
+            <div class="d-flex justify-content-between p-2 rounded-2" style="background:rgba(255,255,255,0.08);">
+              <small style="color:rgba(255,255,255,0.7);">300 students</small>
+              <span class="fw-700 text-warning">Save ~₹1,20,000</span>
+            </div>
+            <div class="d-flex justify-content-between p-2 rounded-2" style="background:rgba(255,255,255,0.08);">
+              <small style="color:rgba(255,255,255,0.7);">500 students</small>
+              <span class="fw-700 text-warning">Save ~₹2,50,000</span>
+            </div>
+            <div class="d-flex justify-content-between p-2 rounded-2" style="background:rgba(255,255,255,0.12);border:1px solid rgba(232,160,0,0.4);">
+              <small style="color:rgba(255,255,255,0.7);">1,000+ students</small>
+              <span class="fw-700 text-warning">Save ~₹5,00,000+</span>
+            </div>
+          </div>
+          <small style="color:rgba(255,255,255,0.5);display:block;margin-top:12px;">*Estimated savings vs. local shopkeeper pricing</small>
+        </div>
+
+        <!-- Quick Contact -->
+        <div style="background:var(--bg-light);border-radius:var(--radius);padding:20px;border:1px solid var(--border);">
+          <div class="fw-600 mb-3">Prefer to talk first?</div>
+          <a href="tel:+919876543210" class="btn btn-primary rounded-3 w-100 mb-2 py-2">
+            <i class="bi bi-telephone-fill me-2"></i> Call: +91 98765 43210
+          </a>
+          <a href="https://wa.me/919876543210" target="_blank" class="btn rounded-3 w-100 py-2" style="background:#25d366;color:white;border:none;">
+            <i class="bi bi-whatsapp me-2"></i> WhatsApp Us
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

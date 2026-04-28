@@ -1,0 +1,230 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="{% block meta_description %}UniformCraft — India's trusted school uniform manufacturer. Bulk orders, direct factory pricing, custom designs for schools & colleges.{% endblock %}" />
+  <title>{% block title %}{{ page_title|default:"UniformCraft | Premium School Uniform Manufacturer" }}{% endblock %}</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'uniform_app/css/style.css' %}" />
+
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+  <!-- ====== TOP ANNOUNCEMENT BAR ====== -->
+  <div class="top-bar d-none d-md-block">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-4">
+          <span><i class="bi bi-telephone-fill me-1"></i> +91 97242 80657</span>
+          <span><i class="bi bi-envelope-fill me-1"></i> orders@uniformcraft.in</span>
+        </div>
+        <div class="d-flex gap-4">
+          <span>🏭 Direct Factory &nbsp;|&nbsp; &nbsp;|&nbsp; 🚚 Pan-India Delivery</span>
+          <a href="{% url 'quote_request' %}">Get Free Quote →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== NAVBAR ====== -->
+  <nav class="navbar navbar-expand-lg navbar-main">
+    <div class="container">
+
+      <!-- Brand -->
+      <a class="navbar-brand-custom" href="{% url 'home' %}">
+        <div class="brand-logo-icon">🎓</div>
+        <div>
+          <span class="brand-text-main">UniformCraft</span>
+          <span class="brand-text-sub">School Uniform Manufacturer</span>
+        </div>
+      </a>
+
+      <!-- Mobile toggle -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <i class="bi bi-list" style="font-size:26px;color:var(--primary)"></i>
+      </button>
+
+      <!-- Nav links -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}" href="{% url 'about' %}">About Us</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'catalog' %}active{% endif %}" href="{% url 'catalog' %}">Catalog</a></li>
+
+          <!-- Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Services</a>
+            <ul class="dropdown-menu border-0 shadow-lg">
+              <li><a class="dropdown-item py-2" href="{% url 'fabrics' %}"><i class="bi bi-layers me-2 text-primary"></i>Fabric Selection</a></li>
+              <li><a class="dropdown-item py-2" href="{% url 'pricing' %}"><i class="bi bi-calculator me-2 text-primary"></i>Pricing Estimator</a></li>
+              <li><a class="dropdown-item py-2" href="{% url 'production' %}"><i class="bi bi-gear me-2 text-primary"></i>Production Process</a></li>
+              <li><a class="dropdown-item py-2" href="{% url 'comparison' %}"><i class="bi bi-bar-chart me-2 text-primary"></i>Why Direct Factory</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'testimonials' %}active{% endif %}" href="{% url 'testimonials' %}">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}" href="{% url 'contact' %}">Contact</a></li>
+          <li class="nav-item">
+            <a class="nav-link navbar-cta {% if request.resolver_match.url_name == 'quote_request' %}active{% endif %}" href="{% url 'quote_request' %}">
+              <i class="bi bi-file-earmark-text me-1"></i> Get Quote
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== DJANGO MESSAGES ====== -->
+  {% if messages %}
+  <div class="container mt-3">
+    {% for message in messages %}
+    <div class="alert alert-{{ message.tags }} auto-dismiss d-flex align-items-center gap-2" role="alert">
+      {% if 'success' in message.tags %}<i class="bi bi-check-circle-fill"></i>{% else %}<i class="bi bi-exclamation-triangle-fill"></i>{% endif %}
+      {{ message }}
+      <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert"></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <!-- ====== MAIN CONTENT ====== -->
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ====== CTA BANNER (shown on non-quote pages) ====== -->
+  {% block cta_banner %}
+  {% if request.resolver_match.url_name != 'quote_request' and request.resolver_match.url_name != 'quote_success' %}
+  <section class="cta-banner">
+    <div class="container">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-8">
+          <h2 class="mb-3">Ready to Order Uniforms for Your School?</h2>
+          <p class="mb-4">Get a free customized quote within 2 hours. No middlemen. Direct factory pricing. Guaranteed quality.</p>
+          <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{% url 'quote_request' %}" class="btn-primary-custom">
+              <i class="bi bi-file-earmark-text"></i> Request Free Quote
+            </a>
+            <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20enquire%20about%20school%20uniforms" class="btn btn-dark px-4 py-2 rounded-3 fw-600" target="_blank">
+              <i class="bi bi-whatsapp me-2"></i> WhatsApp Us
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+  {% endblock %}
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer-main">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- Brand column -->
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">
+            <div class="footer-logo-icon">🎓</div>
+            <span class="footer-brand-name">UniformCraft</span>
+            <p class="footer-tagline">School Uniform Manufacturer Since 2005</p>
+          </div>
+          <p style="font-size:14.5px;line-height:1.8;">India's trusted bulk school uniform manufacturer. Direct factory pricing for schools and colleges across the country.</p>
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-link"><i class="bi bi-linkedin"></i></a>
+            <a href="https://wa.me/919876543210" class="social-link" target="_blank"><i class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-heading">Quick Links</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'home' %}"><i class="bi bi-chevron-right"></i> Home</a></li>
+            <li><a href="{% url 'about' %}"><i class="bi bi-chevron-right"></i> About Us</a></li>
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> Product Catalog</a></li>
+            <li><a href="{% url 'fabrics' %}"><i class="bi bi-chevron-right"></i> Fabrics</a></li>
+            <li><a href="{% url 'pricing' %}"><i class="bi bi-chevron-right"></i> Pricing</a></li>
+            <li><a href="{% url 'comparison' %}"><i class="bi bi-chevron-right"></i> Why Direct?</a></li>
+          </ul>
+        </div>
+
+        <!-- Products -->
+        <div class="col-lg-2 col-md-3 col-6">
+          <h6 class="footer-heading">Products</h6>
+          <ul class="footer-links">
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> Boys Uniform</a></li>
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> Girls Uniform</a></li>
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> College Uniform</a></li>
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> Sports Uniform</a></li>
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> Winter Uniform</a></li>
+            <li><a href="{% url 'catalog' %}"><i class="bi bi-chevron-right"></i> Accessories</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="col-lg-4 col-md-6">
+          <h6 class="footer-heading">Contact Us</h6>
+          <div class="footer-contact-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Plot No. 42, Industrial Area, Ring Road, Surat – 395002, Gujarat, India</span>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-telephone-fill"></i>
+            <div>
+              <a href="tel:+919876543210" style="color:rgba(255,255,255,0.7)">+91 98765 43210</a><br/>
+              <a href="tel:+919876543211" style="color:rgba(255,255,255,0.7)">+91 98765 43211</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-envelope-fill"></i>
+            <div>
+              <a href="mailto:orders@uniformcraft.in" style="color:rgba(255,255,255,0.7)">orders@uniformcraft.in</a><br/>
+              <a href="mailto:info@uniformcraft.in" style="color:rgba(255,255,255,0.7)">info@uniformcraft.in</a>
+            </div>
+          </div>
+          <div class="footer-contact-item">
+            <i class="bi bi-clock-fill"></i>
+            <span>Mon–Sat: 9:00 AM – 6:30 PM</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <span>© 2025 UniformCraft. All rights reserved. | GST: 24AAAAA0000A1Z5</span>
+          <div class="d-flex gap-3">
+            <span>🏅 ISO 9001:2015 Certified</span>
+            <span>🇮🇳 Made in India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Float Button -->
+  <a href="https://wa.me/919876543210?text=Hello%2C%20I%20want%20to%20enquire%20about%20bulk%20school%20uniforms" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="{% static 'uniform_app/js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,250 @@
+{% extends "uniform_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container position-relative" style="z-index:2;">
+    <h1>Why Buy Direct From Factory?</h1>
+    <p>See exactly how much schools save and gain by ordering uniforms directly from the manufacturer</p>
+    <div class="breadcrumb-custom">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="separator">›</span>
+      <span class="current">Why Direct Factory</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== INTRO ====== -->
+<section class="py-5 mt-3">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8 text-center">
+        <span class="section-tag">The Real Difference</span>
+        <h2 class="section-title mt-2">Direct Factory vs Shopkeeper/Distributor</h2>
+        <div class="section-divider mx-auto"></div>
+        <p class="section-desc mx-auto">Every school deserves the best quality uniforms at the fairest price. When you buy from a local shopkeeper or distributor, you're paying for 2–3 layers of markup. Here's the full picture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== COMPARISON TABLE ====== -->
+<section class="pb-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-11">
+        <div class="comparison-table table-responsive">
+          <table class="table table-bordered mb-0">
+            <thead>
+              <tr>
+                <th class="py-4 px-4" style="background:var(--bg-light);color:var(--text-muted);font-size:15px;width:30%;">
+                  <i class="bi bi-list-check me-2"></i> Parameter
+                </th>
+                <th class="py-4 px-4 shopkeeper-col text-center" style="width:35%;">
+                  <div style="font-size:28px;margin-bottom:6px;">🏪</div>
+                  <div>Shopkeeper / Distributor</div>
+                  <small style="font-weight:400;font-size:13px;">Traditional Channel</small>
+                </th>
+                <th class="py-4 px-4 factory-col text-center" style="width:35%;">
+                  <div style="font-size:28px;margin-bottom:6px;">🏭</div>
+                  <div>UniformCraft Direct</div>
+                  <small style="font-weight:400;font-size:13px;">✅ Recommended for Schools</small>
+                </th>
+              </tr>
+            </thead>
+            <tbody style="font-size:15px;">
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-currency-rupee me-2 text-primary"></i>Price per Student</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="fw-600 text-danger" style="font-size:18px;">₹1,200 – ₹1,800</span>
+                  <div><small class="text-muted">Includes 30–40% markup</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="fw-700 text-success" style="font-size:18px;">₹620 – ₹1,100</span>
+                  <div><small class="text-success fw-600">Save ₹400–700/student 🎉</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-clock me-2 text-primary"></i>Delivery Time</td>
+                <td class="py-3 px-4 text-center text-muted">
+                  Unpredictable<br/><small>Often delayed, especially in season</small>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="fw-600 text-success">21–30 Working Days</span><br/>
+                  <small class="text-success">Committed & tracked delivery</small>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-palette me-2 text-primary"></i>Customization</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">Limited or no custom options</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Full logo, color, design customization</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-shield-check me-2 text-primary"></i>Quality Control</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">No direct factory QC</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">3-stage QC, 100% inspection</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-person-check me-2 text-primary"></i>Dedicated Support</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">Generic shopkeeper support</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Dedicated account manager</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-arrow-repeat me-2 text-primary"></i>Replacement Policy</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">Usually non-refundable</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Free replacement for defects</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-file-text me-2 text-primary"></i>GST Invoice</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="text-warning fw-600">Sometimes</span>
+                  <div><small class="text-muted">Many shops are unregistered</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Always. GST-compliant invoices</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-graph-up me-2 text-primary"></i>Bulk Discounts</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">Marginal or no bulk discounts</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Up to 20% for 1000+ students</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-eye me-2 text-primary"></i>Production Transparency</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">No visibility into process</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Factory visit & progress updates</small></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 fw-600"><i class="bi bi-truck me-2 text-primary"></i>Delivery to School</td>
+                <td class="py-3 px-4 text-center">
+                  <span class="check-no">✗</span>
+                  <div><small class="text-muted">School must arrange transport</small></div>
+                </td>
+                <td class="py-3 px-4 text-center" style="background:#f0fdf4;">
+                  <span class="check-yes">✓</span>
+                  <div><small class="text-success fw-600">Direct door delivery included</small></div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Savings Callout -->
+        <div class="mt-4 p-4 rounded-3 text-center" style="background:linear-gradient(135deg,#e8a000,#f59e0b);">
+          <h4 style="font-family:var(--font-display);margin-bottom:8px;">💰 For a School of 500 Students — You Save ₹2,00,000 – ₹3,50,000!</h4>
+          <p class="mb-3" style="color:rgba(0,0,0,0.7);">That's money that can go back into school infrastructure, teacher salaries, or reducing uniform costs for parents.</p>
+          <a href="{% url 'quote_request' %}" class="btn-primary-custom">
+            <i class="bi bi-file-earmark-text"></i> Calculate My School's Savings
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== COMMON OBJECTIONS ====== -->
+<section class="py-5" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">We Understand Your Concerns</span>
+      <h2 class="section-title">Common Objections — Answered</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div style="background:white;border-radius:var(--radius);padding:28px;border-left:4px solid var(--primary);box-shadow:var(--shadow-sm);">
+          <h5 style="font-family:var(--font-display);">💬 "We've always used the local shop"</h5>
+          <p class="text-muted mb-0">We respect tradition. But ask yourself: are you getting the best price, quality, and service? Schools that switched to direct factory model report 25–40% savings and higher parent satisfaction. We'll happily match your existing uniform design.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div style="background:white;border-radius:var(--radius);padding:28px;border-left:4px solid var(--success);box-shadow:var(--shadow-sm);">
+          <h5 style="font-family:var(--font-display);">💬 "What if quality doesn't match?"</h5>
+          <p class="text-muted mb-0">We send a physical sample before any bulk production begins. You see, touch, and approve the actual uniform before we make 500+ pieces. Zero risk. If you're not happy with the sample, you owe us nothing.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div style="background:white;border-radius:var(--radius);padding:28px;border-left:4px solid var(--accent);box-shadow:var(--shadow-sm);">
+          <h5 style="font-family:var(--font-display);">💬 "What about after-sales support?"</h5>
+          <p class="text-muted mb-0">Every school gets a dedicated account manager — one single point of contact for everything from order placement to delivery follow-up. WhatsApp support 7 days a week. Our repeat rate is 87% — schools keep coming back.</p>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div style="background:white;border-radius:var(--radius);padding:28px;border-left:4px solid #6a1b9a;box-shadow:var(--shadow-sm);">
+          <h5 style="font-family:var(--font-display);">💬 "Is the minimum order too large?"</h5>
+          <p class="text-muted mb-0">Our MOQ starts from just 50 sets — designed to be accessible even for smaller schools. And for institutions under 50 students, we have special tie-up options. Contact us to discuss your specific situation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIAL SNIPPET ====== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="testimonial-card text-center">
+          <div class="star-rating justify-content-center">★★★★★</div>
+          <p class="testimonial-text" style="font-size:18px;">"Switching from our local supplier to UniformCraft was one of the best decisions. We saved approximately 28% on costs and the quality improved significantly. Parents are very happy with the durability and the kids love the uniforms."</p>
+          <div class="testimonial-author justify-content-center">
+            <div class="author-avatar">AP</div>
+            <div class="text-start">
+              <span class="author-name">Mrs. Anita Patel</span>
+              <span class="author-school">Bright Future International School, Vadodara</span>
+              <span class="author-detail">1,200 students — 3 years with UniformCraft</span>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="{% url 'quote_request' %}" class="btn-primary-custom me-3">
+            <i class="bi bi-file-earmark-text"></i> Get Your Free Quote
+          </a>
+          <a href="{% url 'testimonials' %}" class="btn-accent-custom">
+            <i class="bi bi-chat-quote"></i> Read More Reviews
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

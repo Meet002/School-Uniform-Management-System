@@ -1,0 +1,426 @@
+{% extends "uniform_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- ====== HERO SECTION ====== -->
+<section class="hero-section">
+  <div class="container position-relative" style="z-index:2;">
+    <div class="row align-items-center g-5">
+
+      <!-- Left: Text -->
+      <div class="col-lg-6">
+        <div class="hero-badge animate-fade-up">
+          <i class="bi bi-patch-check-fill"></i> Trusted School Uniform Manufacturer
+        </div>
+        <h1 class="hero-title animate-fade-up animate-delay-1">
+          Premium School<br/>
+          <span class="accent-word">Uniform</span><br/>
+          Manufacturing
+        </h1>
+        <p class="hero-subtitle animate-fade-up animate-delay-2">
+          Direct factory-to-school bulk orders. Save 30–40% vs shopkeepers.
+          Custom logos, 1,500+ units/month capacity, pan-India delivery.
+        </p>
+        <div class="d-flex gap-3 flex-wrap animate-fade-up animate-delay-3">
+          <a href="{% url 'catalog' %}" class="btn-primary-custom">
+            <i class="bi bi-grid-3x3-gap"></i> View Catalog
+          </a>
+          <a href="{% url 'quote_request' %}" class="btn-accent-custom">
+            <i class="bi bi-file-earmark-text"></i> Request Quote
+          </a>
+          <a href="tel:+919876543210" class="btn-outline-custom">
+            <i class="bi bi-telephone"></i> Book Meeting
+          </a>
+        </div>
+
+        <!-- Hero Stats -->
+        <div class="hero-stats animate-fade-up animate-delay-4">
+          <div class="hero-stat-item">
+            <span class="stat-num">500+</span>
+            <span class="stat-label">Schools Served</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-num">15K</span>
+            <span class="stat-label">Units/Month</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-num">18+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-num">98%</span>
+            <span class="stat-label">Satisfaction</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Visual Card -->
+      <div class="col-lg-6 hero-visual animate-fade-up animate-delay-2">
+        <div class="hero-card-main">
+          <div class="uniform-icon-grid">
+            <div class="uniform-icon-cell"><span class="icon">👦</span><span class="label">Boys</span></div>
+            <div class="uniform-icon-cell"><span class="icon">👧</span><span class="label">Girls</span></div>
+            <div class="uniform-icon-cell"><span class="icon">🎓</span><span class="label">College</span></div>
+            <div class="uniform-icon-cell"><span class="icon">⚽</span><span class="label">Sports</span></div>
+            <div class="uniform-icon-cell"><span class="icon">🧥</span><span class="label">Winter</span></div>
+            <div class="uniform-icon-cell"><span class="icon">🥼</span><span class="label">Lab</span></div>
+          </div>
+
+          <!-- Capacity Bar -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <small class="fw-600 text-dark">Monthly Production Capacity</small>
+              <small class="fw-700 text-primary">15,000 / 15,000 units</small>
+            </div>
+            <div style="height:10px;background:#e2e8f0;border-radius:5px;overflow:hidden;">
+              <div style="height:100%;width:78%;background:linear-gradient(90deg,#0d3b8e,#e8a000);border-radius:5px;"></div>
+            </div>
+            <small class="text-muted">Currently at 78% capacity — Order now for best slots</small>
+          </div>
+
+          <div class="d-flex gap-2">
+            <div style="flex:1;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:10px 14px;text-align:center;">
+              <div class="fw-700 text-success" style="font-size:18px;">✅</div>
+              <small class="text-muted fw-600">Quality Certified</small>
+            </div>
+            <div style="flex:1;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:10px 14px;text-align:center;">
+              <div class="fw-700 text-primary" style="font-size:18px;">🚚</div>
+              <small class="text-muted fw-600">Pan-India Delivery</small>
+            </div>
+            <div style="flex:1;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;text-align:center;">
+              <div style="font-size:18px;">💰</div>
+              <small class="text-muted fw-600">Direct Pricing</small>
+            </div>
+          </div>
+
+          <!-- Floating Badges -->
+          <div class="floating-badge floating-badge-1">
+            <i class="bi bi-star-fill"></i> 4.9/5 Rating
+          </div>
+          <div class="floating-badge floating-badge-2" style="background:#1a52b8;">
+            <i class="bi bi-shield-check"></i> ISO 9001:2015
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TRUST BAR ====== -->
+<section class="trust-bar">
+  <div class="container">
+    <div class="row justify-content-center g-3">
+      <div class="col-auto trust-item"><i class="bi bi-patch-check-fill"></i> ISO 9001:2015 Certified</div>
+      <div class="col-auto trust-item"><i class="bi bi-truck"></i> Pan-India Delivery</div>
+      <div class="col-auto trust-item"><i class="bi bi-award"></i> 18+ Years Experience</div>
+      <div class="col-auto trust-item"><i class="bi bi-building"></i> 500+ Schools Trust Us</div>
+      <div class="col-auto trust-item"><i class="bi bi-currency-rupee"></i> Direct Factory Price</div>
+      <div class="col-auto trust-item"><i class="bi bi-headset"></i> Dedicated Sales Support</div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHY CHOOSE US ====== -->
+<section class="py-5 mt-3" id="why-us">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-title">The Direct Factory Advantage</h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-desc mx-auto">When schools order directly from our factory, they gain complete control over quality, cost, and customization — no middlemen, no markups.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-currency-rupee"></i></div>
+          <h4 class="feature-title">Save 30–40% on Cost</h4>
+          <p class="text-muted">Skip the shopkeeper markup. Order directly from factory at wholesale rates and pass on savings to parents or improve school margins.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+          <h4 class="feature-title">100% Quality Control</h4>
+          <p class="text-muted">Three-stage quality inspection at our facility. Every piece is checked before packing. Replacement guarantee on defective items.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-palette"></i></div>
+          <h4 class="feature-title">Full Customization</h4>
+          <p class="text-muted">Custom colors, school logo embroidery, name tags, unique designs — everything tailored exactly to your school's brand identity.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-lightning-charge"></i></div>
+          <h4 class="feature-title">Fast Turnaround</h4>
+          <p class="text-muted">15,000+ units/month production capacity. Bulk orders of 500–2000 sets delivered within 21–30 working days.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-truck"></i></div>
+          <h4 class="feature-title">Doorstep Delivery</h4>
+          <p class="text-muted">We deliver directly to your school premises anywhere in India. Class/section-wise packing available on request.</p>
+        </div>
+      </div>
+      <div class="col-lg-4 col-md-6">
+        <div class="feature-card">
+          <div class="feature-icon"><i class="bi bi-headset"></i></div>
+          <h4 class="feature-title">Dedicated Support</h4>
+          <p class="text-muted">A dedicated account manager for every school. Pre-order, during production, and post-delivery support — always available.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== STATS SECTION ====== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number" data-count="500">0</span>
+          <span class="stat-label">Schools Served Across India</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number" data-count="200000">0</span>
+          <span class="stat-label">Uniforms Delivered</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number">15K<span style="font-size:20px;color:rgba(255,255,255,0.6);display:block;font-family:var(--font-body);font-weight:400;margin-top:6px;">Units/Month</span></span>
+          <span class="stat-label">Production Capacity</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number" data-count="18">0</span>
+          <span class="stat-label">Years of Excellence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PRODUCT PREVIEW ====== -->
+<section class="py-5 mt-2" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Our Products</span>
+      <h2 class="section-title">Complete Uniform Solutions</h2>
+      <div class="section-divider mx-auto"></div>
+      <p class="section-desc mx-auto">From daily school wear to sports kits and winter blazers — we manufacture everything your institution needs.</p>
+    </div>
+
+    <div class="row g-4">
+      {% comment %} {% for item in "123456"|make_list %}
+      {% cycle "👦,Boys Uniform,Most Popular" "👧,Girls Uniform,Best Seller" "⚽,Sports Uniform,High Performance" "🎓,College Uniform,Custom Design" "🧥,Winter Uniform,Warm & Durable" "🥼,Lab Uniform,Safety Certified" as showcase %}
+      {% endfor %} {% endcomment %}
+
+      <!-- Manual quick preview cards -->
+      {% comment %} {% for product_info in "Boys Uniform|👦|primary,Girls Uniform|👧|success,Sports Uniform|⚽|warning,College Uniform|🎓|info,Winter Uniform|🧥|danger,Lab Coat|🥼|secondary"|split:"," %}
+      {% endfor %} {% endcomment %}
+
+      <!-- Static product preview -->
+      {% with products_preview="1,2,3,4,5,6" %}
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{% url 'catalog' %}" style="text-decoration:none;">
+          <div class="product-card text-center p-3">
+            <div style="font-size:48px;margin-bottom:12px;">👦</div>
+            <div class="product-name" style="font-size:14px;">Boys Uniform</div>
+            <small class="text-muted">MOQ: 100 sets</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{% url 'catalog' %}" style="text-decoration:none;">
+          <div class="product-card text-center p-3">
+            <div style="font-size:48px;margin-bottom:12px;">👧</div>
+            <div class="product-name" style="font-size:14px;">Girls Uniform</div>
+            <small class="text-muted">MOQ: 100 sets</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{% url 'catalog' %}" style="text-decoration:none;">
+          <div class="product-card text-center p-3">
+            <div style="font-size:48px;margin-bottom:12px;">🎓</div>
+            <div class="product-name" style="font-size:14px;">College Uniform</div>
+            <small class="text-muted">MOQ: 50 sets</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{% url 'catalog' %}" style="text-decoration:none;">
+          <div class="product-card text-center p-3">
+            <div style="font-size:48px;margin-bottom:12px;">⚽</div>
+            <div class="product-name" style="font-size:14px;">Sports Uniform</div>
+            <small class="text-muted">MOQ: 50 sets</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{% url 'catalog' %}" style="text-decoration:none;">
+          <div class="product-card text-center p-3">
+            <div style="font-size:48px;margin-bottom:12px;">🧥</div>
+            <div class="product-name" style="font-size:14px;">Winter Uniform</div>
+            <small class="text-muted">MOQ: 100 pcs</small>
+          </div>
+        </a>
+      </div>
+      <div class="col-6 col-md-4 col-lg-2">
+        <a href="{% url 'catalog' %}" style="text-decoration:none;">
+          <div class="product-card text-center p-3">
+            <div style="font-size:48px;margin-bottom:12px;">🎒</div>
+            <div class="product-name" style="font-size:14px;">Accessories</div>
+            <small class="text-muted">MOQ: 100 pcs</small>
+          </div>
+        </a>
+      </div>
+      {% endwith %}
+    </div>
+
+    <div class="text-center mt-5">
+      <a href="{% url 'catalog' %}" class="btn-primary-custom">
+        <i class="bi bi-grid-3x3-gap"></i> View Full Catalog
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS PREVIEW ====== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-5">
+        <span class="section-tag">Our Process</span>
+        <h2 class="section-title mt-2">From Fabric to Doorstep</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mb-4">Our 8-step manufacturing process ensures every uniform meets the highest standards of quality and consistency.</p>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:36px;height:36px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">1</div>
+            <div><strong>Fabric Selection & QC</strong> — Only certified fabrics accepted</div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:36px;height:36px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">2</div>
+            <div><strong>Cutting & Stitching</strong> — Precision with 200+ skilled tailors</div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:36px;height:36px;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">3</div>
+            <div><strong>Quality Inspection</strong> — 100% piece-by-piece check</div>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <div style="width:36px;height:36px;background:var(--accent);color:#333;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;">4</div>
+            <div><strong>Delivery</strong> — Straight to your school premises</div>
+          </div>
+        </div>
+        <a href="{% url 'production' %}" class="btn-primary-custom mt-4">
+          <i class="bi bi-arrow-right-circle"></i> See Full Process
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="row g-3">
+          <div class="col-6">
+            <div style="background:linear-gradient(135deg,#0d3b8e,#1a52b8);border-radius:16px;padding:28px;color:white;height:100%;">
+              <div style="font-size:40px;margin-bottom:12px;">🏭</div>
+              <h5 style="font-family:var(--font-display);color:white;">50,000 sq.ft Factory</h5>
+              <p style="color:rgba(255,255,255,0.75);font-size:14px;margin:0;">Modern manufacturing facility with latest machinery</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:linear-gradient(135deg,#e8a000,#f59e0b);border-radius:16px;padding:28px;height:100%;">
+              <div style="font-size:40px;margin-bottom:12px;">👩‍🏭</div>
+              <h5 style="font-family:var(--font-display);">200+ Skilled Tailors</h5>
+              <p style="color:rgba(0,0,0,0.65);font-size:14px;margin:0;">Experienced workforce for precision stitching</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:28px;height:100%;">
+              <div style="font-size:40px;margin-bottom:12px;">✅</div>
+              <h5 style="font-family:var(--font-display);color:#166534;">Zero Defect Policy</h5>
+              <p style="color:var(--text-muted);font-size:14px;margin:0;">3-stage QC ensures perfect output every time</p>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#eff6ff;border:2px solid #bfdbfe;border-radius:16px;padding:28px;height:100%;">
+              <div style="font-size:40px;margin-bottom:12px;">🚚</div>
+              <h5 style="font-family:var(--font-display);color:#1e40af;">On-Time Delivery</h5>
+              <p style="color:var(--text-muted);font-size:14px;margin:0;">96% orders delivered within committed timeline</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== TESTIMONIAL PREVIEW ====== -->
+<section class="py-5" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Client Reviews</span>
+      <h2 class="section-title">What School Principals Say</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="testimonial-card">
+          <div class="star-rating">★★★★★</div>
+          <p class="testimonial-text">"We have been ordering uniforms from UniformCraft for 5 years. Quality is consistently excellent and delivery is always on time before school reopening."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PS</div>
+            <div>
+              <span class="author-name">Dr. Priya Sharma</span>
+              <span class="author-school">Delhi Public School, Ahmedabad</span>
+              <span class="author-detail">1,800 students</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="testimonial-card">
+          <div class="star-rating">★★★★★</div>
+          <p class="testimonial-text">"Switching to UniformCraft saved us approximately 28% on costs and quality improved significantly. Parents are very happy with the durability."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">AP</div>
+            <div>
+              <span class="author-name">Mrs. Anita Patel</span>
+              <span class="author-school">Bright Future International School</span>
+              <span class="author-detail">1,200 students</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="testimonial-card">
+          <div class="star-rating">★★★★★</div>
+          <p class="testimonial-text">"The customization options are outstanding. Our college uniform with specific color combinations and embroidered logos came out perfectly."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">TM</div>
+            <div>
+              <span class="author-name">Fr. Thomas Mathew</span>
+              <span class="author-school">St. Xavier's College, Surat</span>
+              <span class="author-detail">950 students</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="text-center mt-4">
+      <a href="{% url 'testimonials' %}" class="btn-primary-custom">
+        <i class="bi bi-chat-quote"></i> Read All Reviews
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

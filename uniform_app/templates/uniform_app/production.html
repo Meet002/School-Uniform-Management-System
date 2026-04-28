@@ -1,0 +1,202 @@
+{% extends "uniform_app/base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="container position-relative" style="z-index:2;">
+    <h1>Our Production Process</h1>
+    <p>A transparent look at how we manufacture your uniforms — from raw fabric to doorstep delivery</p>
+    <div class="breadcrumb-custom">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="separator">›</span>
+      <span class="current">Production Process</span>
+    </div>
+  </div>
+</section>
+
+<!-- ====== PROCESS INTRO ====== -->
+<section class="py-5 mt-3">
+  <div class="container">
+    <div class="row justify-content-center mb-5">
+      <div class="col-lg-8 text-center">
+        <span class="section-tag">How We Work</span>
+        <h2 class="section-title mt-2">8-Step Manufacturing Excellence</h2>
+        <div class="section-divider mx-auto"></div>
+        <p class="section-desc mx-auto">Every uniform passes through a rigorous 8-step process with multiple quality checkpoints. We maintain transparency so schools know exactly what they're paying for.</p>
+      </div>
+    </div>
+
+    <!-- Timeline Process Steps -->
+    <div class="row g-0">
+      <div class="col-lg-8 mx-auto">
+        {% for step in steps %}
+        <div class="process-step">
+          <!-- Step Number -->
+          <div class="step-number">{{ step.number }}</div>
+
+          <!-- Step Icon -->
+          <div class="step-icon" style="background:{{ step.color }};">
+            <i class="bi {{ step.icon }}"></i>
+          </div>
+
+          <!-- Step Content -->
+          <div class="flex-grow-1">
+            <h5 class="step-title">{{ step.title }}</h5>
+            <p class="text-muted mb-0" style="font-size:15px;">{{ step.description }}</p>
+          </div>
+        </div>
+
+        <!-- Connector line between steps (except last) -->
+        {% if not forloop.last %}
+        <div style="width:3px;height:20px;background:linear-gradient(180deg,{{ step.color }},rgba(13,59,142,0.2));margin-left:62px;"></div>
+        {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== FACTORY STATS ====== -->
+<section class="stats-section">
+  <div class="container">
+    <div class="row g-4 text-center">
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number">50K</span>
+          <span class="stat-label">sq.ft Manufacturing Facility</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number">400+</span>
+          <span class="stat-label">Industrial Machines</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Quality Check Stages</span>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <div class="stat-card">
+          <span class="stat-number">96%</span>
+          <span class="stat-label">On-Time Delivery Rate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== QUALITY CONTROL DETAIL ====== -->
+<section class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="section-tag">Quality Assurance</span>
+        <h2 class="section-title mt-2">Zero-Defect Policy — Our Commitment</h2>
+        <div class="section-divider"></div>
+        <p class="text-muted mb-4">Our three-stage quality control ensures that not a single defective piece leaves our factory. Every item is physically inspected before packing.</p>
+        <div class="d-flex flex-column gap-4">
+          <div class="d-flex gap-3">
+            <div style="width:44px;height:44px;background:rgba(26,127,75,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">✂️</div>
+            <div>
+              <div class="fw-700">QC Stage 1: Post-Cutting</div>
+              <p class="text-muted small mb-0">All cut pieces are measured against approved patterns. Faulty cuts are rejected before stitching begins — saving time and fabric.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:44px;height:44px;background:rgba(26,127,75,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">🧵</div>
+            <div>
+              <div class="fw-700">QC Stage 2: Post-Stitching</div>
+              <p class="text-muted small mb-0">Seam strength, stitch density, embroidery alignment, and sizing are verified. Any issues are sent back for rework immediately.</p>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <div style="width:44px;height:44px;background:rgba(26,127,75,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;">📦</div>
+            <div>
+              <div class="fw-700">QC Stage 3: Pre-Packing</div>
+              <p class="text-muted small mb-0">Final visual inspection for stains, thread ends, color consistency, and label accuracy before each piece is packed and sealed.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row g-3">
+          <div class="col-6">
+            <div style="background:linear-gradient(135deg,#0d3b8e,#1a52b8);border-radius:16px;padding:28px;color:white;text-align:center;">
+              <div style="font-size:36px;margin-bottom:10px;">🔍</div>
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--accent);">100%</div>
+              <div style="color:rgba(255,255,255,0.8);font-size:14px;">Piece Inspection</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#f0fdf4;border:2px solid #bbf7d0;border-radius:16px;padding:28px;text-align:center;">
+              <div style="font-size:36px;margin-bottom:10px;">⚡</div>
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:700;color:#16a34a;">&lt; 0.5%</div>
+              <div style="color:var(--text-muted);font-size:14px;">Defect Rate</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:28px;text-align:center;">
+              <div style="font-size:36px;margin-bottom:10px;">🔄</div>
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:700;">Free</div>
+              <div style="color:var(--text-muted);font-size:14px;">Replacement Policy</div>
+            </div>
+          </div>
+          <div class="col-6">
+            <div style="background:#eff6ff;border:2px solid #bfdbfe;border-radius:16px;padding:28px;text-align:center;">
+              <div style="font-size:36px;margin-bottom:10px;">📋</div>
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:700;">ISO</div>
+              <div style="color:var(--text-muted);font-size:14px;">9001:2015 Certified</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== DELIVERY PROCESS ====== -->
+<section class="py-5" style="background:var(--bg-light);">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="section-tag">Delivery</span>
+      <h2 class="section-title">Smart Packing & Delivery</h2>
+      <div class="section-divider mx-auto"></div>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="feature-card">
+          <div style="font-size:44px;margin-bottom:14px;">📦</div>
+          <h5 class="feature-title">Size-Wise Packing</h5>
+          <p class="text-muted small">All uniforms sorted by size (XS to 3XL) and packed in labeled bundles for easy distribution</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="feature-card">
+          <div style="font-size:44px;margin-bottom:14px;">🏫</div>
+          <h5 class="feature-title">Class-Wise Option</h5>
+          <p class="text-muted small">We can pack class/section-wise on request so distribution becomes easy for school staff</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="feature-card">
+          <div style="font-size:44px;margin-bottom:14px;">🚚</div>
+          <h5 class="feature-title">School Delivery</h5>
+          <p class="text-muted small">Direct delivery to school premises via trusted logistics partners — no need to arrange transport</p>
+        </div>
+      </div>
+      <div class="col-lg-3 col-md-6 text-center">
+        <div class="feature-card">
+          <div style="font-size:44px;margin-bottom:14px;">📍</div>
+          <h5 class="feature-title">Live Tracking</h5>
+          <p class="text-muted small">Real-time shipment tracking shared with school. Know exactly when your uniforms will arrive</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
